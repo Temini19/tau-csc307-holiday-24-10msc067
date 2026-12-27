@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import '../models/unit_category.dart';
-import '../utils/unit_conversion.dart';
+
+import 'converter_tab.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -19,15 +19,11 @@ class HomeScreen extends StatelessWidget {
             ],
           ),
         ),
-        body: SafeArea(
+        body: const SafeArea(
           child: TabBarView(
             children: [
-              Center(
-                child: Text(
-                  '2 km = ${formatNumber(convertUnit(2, UnitCategory.length.units[2], UnitCategory.length.units[1]))} cm',
-                ),
-              ),
-              const Center(child: Text('CGPA goes here')),
+              ConverterTab(),
+              Center(child: Text('CGPA goes here')),
             ],
           ),
         ),

@@ -1,5 +1,6 @@
 import '../models/student.dart';
 
+/// The real student shown on the card.
 const student = Student(
   fullName: 'Akinwumi Oluwanishola',
   matricNumber: '22/10MSC067',
@@ -9,4 +10,58 @@ const student = Student(
   email: 'akinwumi.oluwanishola@st.tau.edu.ng',
   phone: '+234 806 382 7704',
   github: '@teminiiii',
+  university: 'Thomas Adewumi University',
+  faculty: 'Computing and Applied Sciences',
+  session: '2026/2027',
+  skills: ['Flutter', 'Git', 'Dart'],
+  hobbies: ['Sleeping', 'Listening to music', 'Getting angry'],
 );
+
+/// Made-up students for testing the card.
+const dummyStudents = [
+  Student(
+    fullName: 'Ada Obi',
+    matricNumber: '22/10MSC901',
+    department: 'Computer Science',
+    level: '300 Level',
+    bio: 'Mobile developer in training who enjoys turning ideas into apps.',
+    email: 'ada.obi@example.com',
+    phone: '+234 000 000 0001',
+    github: '@ada-example',
+    university: 'Example University',
+    faculty: 'Computing and Applied Sciences',
+    session: '2026/2027',
+    skills: ['Flutter', 'Dart', 'Firebase', 'UI Design'],
+    hobbies: ['Reading', 'Chess', 'Photography'],
+  ),
+  Student(
+    fullName: 'Tunde Bello',
+    matricNumber: '23/10MSC902',
+    department: 'Cyber Security',
+    level: '200 Level',
+    bio: 'Interested in network security and solving puzzles.',
+    email: 'tunde.bello@example.com',
+    phone: '+234 000 000 0002',
+    github: '@tunde-example',
+    university: 'Example University',
+    faculty: 'Computing and Applied Sciences',
+    session: '2026/2027',
+    skills: ['Python', 'Linux', 'Networking'],
+    hobbies: ['Football', 'Gaming', 'Music'],
+  ),
+  Student(
+    fullName: 'Zainab Musa',
+    matricNumber: '21/10MSC903',
+    department: 'Software Engineering',
+    level: '400 Level',
+    bio: 'Final-year student building web and mobile apps for small businesses.',
+    email: 'zainab.musa@example.com',
+    phone: '+234 000 000 0003',
+    github: '@zainab-example',
+    university: 'Example University',
+    faculty: 'Computing and Applied Sciences',
+    session: '2026/2027',
+    skills: ['JavaScript', 'Flutter', 'SQL', 'Git'],
+    hobbies: ['Cooking', 'Travelling', 'Blogging'],
+  ),
+];

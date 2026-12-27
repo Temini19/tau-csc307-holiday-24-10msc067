@@ -27,6 +27,10 @@ class ProfileScreen extends StatelessWidget {
       children: [
         InfoSection(title: 'About me', child: Text(student.bio)),
         const SizedBox(height: 16),
+        InfoSection(title: 'Skills', child: _chips(student.skills)),
+        const SizedBox(height: 16),
+        InfoSection(title: 'Hobbies', child: _chips(student.hobbies)),
+        const SizedBox(height: 16),
         ContactSection(student: student),
       ],
     );
@@ -69,4 +73,9 @@ class ProfileScreen extends StatelessWidget {
       ),
     );
   }
+  Widget _chips(List<String> items) => Wrap(
+    spacing: 8,
+    runSpacing: 8,
+    children: [for (final item in items) Chip(label: Text(item))],
+  );
 }

@@ -9,6 +9,11 @@ class Student {
     required this.email,
     required this.phone,
     required this.github,
+    required this.university,
+    required this.faculty,
+    required this.session,
+    required this.skills,
+    required this.hobbies,
   });
 
   final String fullName;
@@ -19,6 +24,11 @@ class Student {
   final String email;
   final String phone;
   final String github;
+  final String university;
+  final String faculty;
+  final String session;
+  final List<String> skills;
+  final List<String> hobbies;
 
   /// First letters of the first two names, e.g. "Ada Obi" -> "AO".
   String get initials => fullName

@@ -1,17 +1,23 @@
 # csc_307_holiday_assignment_24_10msc067
 
 My CSC 307 Holiday Assignment
+=================================
+Student Digital ID & Profile Card
+=================================
 
-## Getting Started
+A responsive student profile with a light/dark mode switch. Edit `lib/data/student_data.dart` to change the details shown.
 
-This project is a starting point for a Flutter application.
+## Code layout
 
-A few resources to get you started if this is your first Flutter project:
+- `lib/models`: the `Student` class
+- `lib/data`: the student's details
+- `lib/screens`: the profile screen
+- `lib/widgets`: the ID card, contact list and section card
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Run
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+flutter pub get
+flutter run
+flutter test
+```

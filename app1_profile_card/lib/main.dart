@@ -1,31 +1,40 @@
 import 'package:material_ui/material_ui.dart';
+
 import 'data/student_data.dart';
-import 'widgets/id_card.dart';
-import 'widgets/contact_section.dart';
-import 'widgets/info_section.dart';
+import 'screens/profile_screen.dart';
 
 void main() => runApp(const ProfileCardApp());
 
-class ProfileC
+class ProfileCardApp extends StatefulWidget {
+  const ProfileCardApp({super.key});
+
+  @override
+  State<ProfileCardApp> createState() => _ProfileCardAppState();
+}
+
+class _ProfileCardAppState extends State<ProfileCardApp> {
+  // The theme lives here, above MaterialApp, so changing it rebuilds the app.
+  bool _isDark = false;
+
+  ThemeData _theme(Brightness brightness) => ThemeData(
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: Colors.indigo,
+      brightness: brightness,
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      title: 'Student Digital ID',
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(title: const Text('Student Digital ID')),
-        body: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            children: [
-              const IdCard(student: student),
-              const SizedBox(height: 16),
-              InfoSection(title: 'About me', child: Text(student.bio)),
-              const SizedBox(height: 16),
-              const ContactSection(student: student),
-            ],
-          ),
-        ),
+      theme: _theme(Brightness.light),
+      darkTheme: _theme(Brightness.dark),
+      themeMode: _isDark ? ThemeMode.dark : ThemeMode.light,
+      home: ProfileScreen(
+        student: student,
+        isDark: _isDark,
+        onThemeChanged: (value) => setState(() => _isDark = value),
       ),
     );
   }

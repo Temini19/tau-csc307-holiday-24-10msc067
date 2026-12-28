@@ -4,6 +4,7 @@ import '../models/transaction.dart';
 import '../utils/calculations.dart';
 import '../widgets/summary_card.dart';
 import '../widgets/transaction_tile.dart';
+import 'add_transaction_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -13,24 +14,16 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  final List<Transaction> _transactions = [
-    Transaction(
-      id: '1',
-      title: 'Pocket money',
-      amount: 10000,
-      type: TransactionType.income,
-      category: Category.allowance,
-      date: DateTime(2026, 12, 25),
-    ),
-    Transaction(
-      id: '2',
-      title: 'Lunch',
-      amount: 1500,
-      type: TransactionType.expense,
-      category: Category.food,
-      date: DateTime(2026, 12, 26),
-    ),
-  ];
+  final List<Transaction> _transactions = [];
+
+  Future<void> _openAddScreen() async {
+    final added = await Navigator.push<Transaction>(
+      context,
+      MaterialPageRoute(builder: (_) => const AddTransactionScreen()),
+    );
+    if (added == null || !mounted) return;
+    setState(() => _transactions.add(added));
+  }
 
   void _delete(Transaction transaction) {
     setState(() => _transactions.remove(transaction));
@@ -54,9 +47,14 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Expense Tracker')),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: _openAddScreen,
+        icon: const Icon(Icons.add),
+        label: const Text('Add'),
+      ),
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
           children: [
             SummaryCard(
               income: totalFor(_transactions, TransactionType.income),
@@ -67,7 +65,7 @@ class _HomeScreenState extends State<HomeScreen> {
               const Padding(
                 padding: EdgeInsets.all(32),
                 child: Text(
-                  'No transactions yet.',
+                  'No transactions yet. Tap Add to record one.',
                   textAlign: TextAlign.center,
                 ),
               ),

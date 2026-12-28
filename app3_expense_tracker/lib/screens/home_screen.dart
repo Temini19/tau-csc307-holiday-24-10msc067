@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/transaction.dart';
 import '../utils/calculations.dart';
+import '../widgets/filter_bar.dart';
 import '../widgets/summary_card.dart';
 import '../widgets/transaction_tile.dart';
 import 'add_transaction_screen.dart';
@@ -15,6 +16,8 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final List<Transaction> _transactions = [];
+  TransactionType? _typeFilter;
+  Category? _categoryFilter;
 
   Future<void> _openAddScreen() async {
     final added = await Navigator.push<Transaction>(
@@ -43,7 +46,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final visible = filterTransactions(_transactions);
+    final visible = filterTransactions(
+      _transactions,
+      type: _typeFilter,
+      category: _categoryFilter,
+    );
 
     return Scaffold(
       appBar: AppBar(title: const Text('Expense Tracker')),
@@ -53,30 +60,58 @@ class _HomeScreenState extends State<HomeScreen> {
         label: const Text('Add'),
       ),
       body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
-          children: [
-            SummaryCard(
-              income: totalFor(_transactions, TransactionType.income),
-              expenses: totalFor(_transactions, TransactionType.expense),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 640),
+            child: ListView.builder(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
+              itemCount: visible.isEmpty ? 2 : visible.length + 1,
+              itemBuilder: (context, index) {
+                if (index == 0) return _buildHeader();
+                if (visible.isEmpty) return _buildEmptyMessage();
+                final transaction = visible[index - 1];
+                return TransactionTile(
+                  key: ValueKey(transaction.id),
+                  transaction: transaction,
+                  onDelete: () => _delete(transaction),
+                );
+              },
             ),
-            const SizedBox(height: 16),
-            if (visible.isEmpty)
-              const Padding(
-                padding: EdgeInsets.all(32),
-                child: Text(
-                  'No transactions yet. Tap Add to record one.',
-                  textAlign: TextAlign.center,
-                ),
-              ),
-            for (final transaction in visible)
-              TransactionTile(
-                key: ValueKey(transaction.id),
-                transaction: transaction,
-                onDelete: () => _delete(transaction),
-              ),
-          ],
+          ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildHeader() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SummaryCard(
+          income: totalFor(_transactions, TransactionType.income),
+          expenses: totalFor(_transactions, TransactionType.expense),
+        ),
+        const SizedBox(height: 16),
+        FilterBar(
+          type: _typeFilter,
+          category: _categoryFilter,
+          onTypeChanged: (type) => setState(() => _typeFilter = type),
+          onCategoryChanged: (category) =>
+              setState(() => _categoryFilter = category),
+        ),
+        const SizedBox(height: 8),
+      ],
+    );
+  }
+
+  Widget _buildEmptyMessage() {
+    return Padding(
+      padding: const EdgeInsets.all(32),
+      child: Text(
+        _transactions.isEmpty
+            ? 'No transactions yet. Tap Add to record one.'
+            : 'No transactions match these filters.',
+        textAlign: TextAlign.center,
       ),
     );
   }

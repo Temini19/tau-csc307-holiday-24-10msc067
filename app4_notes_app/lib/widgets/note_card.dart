@@ -66,4 +66,4 @@ class NoteCard extends StatelessWidget {
       ),
     );
   }
-}x
+}

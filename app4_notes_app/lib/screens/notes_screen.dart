@@ -2,7 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/note.dart';
 import '../services/note_storage.dart';
-import '../utils/formatters.dart';
+import '../utils/note_search.dart';
+import '../widgets/note_card.dart';
 import 'edit_note_screen.dart';
 
 class NotesScreen extends StatefulWidget {
@@ -53,13 +54,45 @@ class _NotesScreenState extends State<NotesScreen> {
     }
   }
 
-  Future<void> _addNote() async {
+  void _replace(Note updated) {
+    _updateNotes([
+      for (final note in _notes) note.id == updated.id ? updated : note,
+    ]);
+  }
+
+  Future<void> _openEditor([Note? existing]) async {
     final result = await Navigator.push<Note>(
       context,
-      MaterialPageRoute(builder: (_) => const EditNoteScreen()),
+      MaterialPageRoute(builder: (_) => EditNoteScreen(note: existing)),
     );
     if (result == null || !mounted) return;
-    await _updateNotes([..._notes, result]);
+    if (existing == null) {
+      await _updateNotes([..._notes, result]);
+    } else {
+      _replace(result);
+    }
+  }
+
+  Future<void> _confirmDelete(Note note) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Delete note?'),
+        content: Text('"${note.title}" will be removed permanently.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    await _updateNotes(_notes.where((item) => item.id != note.id).toList());
   }
 
   @override
@@ -69,7 +102,7 @@ class _NotesScreenState extends State<NotesScreen> {
       appBar: AppBar(title: const Text('Notes & Tasks')),
       floatingActionButton: canEdit
           ? FloatingActionButton(
-        onPressed: _addNote,
+        onPressed: _openEditor,
         tooltip: 'New note',
         child: const Icon(Icons.add),
       )
@@ -83,13 +116,19 @@ class _NotesScreenState extends State<NotesScreen> {
     if (_loadFailed) return _message('Your saved notes could not be read.');
     if (_notes.isEmpty) return _message('No notes yet. Tap + to write one.');
 
+    final visible = searchNotes(_notes, '');
     return ListView.builder(
-      itemCount: _notes.length,
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 88),
+      itemCount: visible.length,
       itemBuilder: (context, index) {
-        final note = _notes[index];
-        return ListTile(
-          title: Text(note.title),
-          subtitle: Text(formatTimestamp(note.updatedAt)),
+        final note = visible[index];
+        return NoteCard(
+          key: ValueKey(note.id),
+          note: note,
+          onTap: () => _openEditor(note),
+          onToggleDone: () => _replace(note.copyWith(isDone: !note.isDone)),
+          onTogglePin: () => _replace(note.copyWith(isPinned: !note.isPinned)),
+          onDelete: () => _confirmDelete(note),
         );
       },
     );

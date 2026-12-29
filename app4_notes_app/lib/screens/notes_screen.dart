@@ -15,6 +15,7 @@ class NotesScreen extends StatefulWidget {
 
 class _NotesScreenState extends State<NotesScreen> {
   final _storage = NoteStorage();
+  final _searchController = TextEditingController();
   List<Note> _notes = [];
   bool _isLoading = true;
   bool _loadFailed = false;
@@ -23,6 +24,12 @@ class _NotesScreenState extends State<NotesScreen> {
   void initState() {
     super.initState();
     _loadNotes();
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
   }
 
   Future<void> _loadNotes() async {
@@ -107,7 +114,30 @@ class _NotesScreenState extends State<NotesScreen> {
         child: const Icon(Icons.add),
       )
           : null,
-      body: SafeArea(child: _buildList()),
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 640),
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: TextField(
+                    controller: _searchController,
+                    decoration: const InputDecoration(
+                      hintText: 'Search title or content',
+                      prefixIcon: Icon(Icons.search),
+                      border: OutlineInputBorder(),
+                    ),
+                    onChanged: (_) => setState(() {}),
+                  ),
+                ),
+                Expanded(child: _buildList()),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 
@@ -116,7 +146,9 @@ class _NotesScreenState extends State<NotesScreen> {
     if (_loadFailed) return _message('Your saved notes could not be read.');
     if (_notes.isEmpty) return _message('No notes yet. Tap + to write one.');
 
-    final visible = searchNotes(_notes, '');
+    final visible = searchNotes(_notes, _searchController.text);
+    if (visible.isEmpty) return _message('No notes match your search.');
+
     return ListView.builder(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 88),
       itemCount: visible.length,

@@ -99,10 +99,10 @@ class _ConverterTabState extends State<ConverterTab>
   }
 
   Widget _unitDropdown(
-      String label,
-      Unit selected,
-      ValueChanged<Unit> onChanged,
-      ) {
+    String label,
+    Unit selected,
+    ValueChanged<Unit> onChanged,
+  ) {
     return InputDecorator(
       decoration: InputDecoration(
         labelText: label,

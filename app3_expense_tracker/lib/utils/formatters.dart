@@ -2,7 +2,7 @@ String formatMoney(double amount) {
   final digits = amount.abs().toStringAsFixed(2);
   final grouped = digits.replaceAllMapped(
     RegExp(r'\d(?=(\d{3})+\.)'),
-        (match) => '${match[0]},',
+    (match) => '${match[0]},',
   );
   return '${amount < 0 ? '-' : ''}₦$grouped';
 }

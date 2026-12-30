@@ -109,10 +109,10 @@ class _NotesScreenState extends State<NotesScreen> {
       appBar: AppBar(title: const Text('Notes & Tasks')),
       floatingActionButton: canEdit
           ? FloatingActionButton(
-        onPressed: _openEditor,
-        tooltip: 'New note',
-        child: const Icon(Icons.add),
-      )
+              onPressed: _openEditor,
+              tooltip: 'New note',
+              child: const Icon(Icons.add),
+            )
           : null,
       body: SafeArea(
         child: Center(

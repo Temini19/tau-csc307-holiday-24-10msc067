@@ -6,10 +6,10 @@ double totalFor(List<Transaction> transactions, TransactionType type) =>
         .fold(0, (sum, item) => sum + item.amount);
 
 List<Transaction> filterTransactions(
-    List<Transaction> transactions, {
-      TransactionType? type,
-      Category? category,
-    }) {
+  List<Transaction> transactions, {
+  TransactionType? type,
+  Category? category,
+}) {
   return transactions
       .where((item) => type == null || item.type == type)
       .where((item) => category == null || item.category == category)

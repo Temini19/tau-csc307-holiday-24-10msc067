@@ -28,12 +28,12 @@ class _EditNoteScreenState extends State<EditNoteScreen> {
     final now = DateTime.now();
     final original =
         widget.note ??
-            Note(
-              id: now.microsecondsSinceEpoch.toString(),
-              title: '',
-              body: '',
-              updatedAt: now,
-            );
+        Note(
+          id: now.microsecondsSinceEpoch.toString(),
+          title: '',
+          body: '',
+          updatedAt: now,
+        );
     Navigator.pop(
       context,
       original.copyWith(

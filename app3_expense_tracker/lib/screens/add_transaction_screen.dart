@@ -115,7 +115,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                           ),
                       ],
                       onChanged: (category) =>
-                      _category = category ?? _category,
+                          _category = category ?? _category,
                     ),
                     gap,
                     OutlinedButton.icon(

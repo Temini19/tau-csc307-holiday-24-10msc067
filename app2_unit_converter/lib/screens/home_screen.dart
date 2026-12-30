@@ -21,12 +21,7 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
         body: const SafeArea(
-          child: TabBarView(
-            children: [
-              ConverterTab(),
-              CgpaTab(),
-            ],
-          ),
+          child: TabBarView(children: [ConverterTab(), CgpaTab()]),
         ),
       ),
     );

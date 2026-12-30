@@ -55,16 +55,16 @@ class ProfileScreen extends StatelessWidget {
                   constraints: BoxConstraints(maxWidth: isWide ? 960 : 480),
                   child: isWide
                       ? Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(child: card),
-                      const SizedBox(width: 16),
-                      Expanded(child: details),
-                    ],
-                  )
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(child: card),
+                            const SizedBox(width: 16),
+                            Expanded(child: details),
+                          ],
+                        )
                       : Column(
-                    children: [card, const SizedBox(height: 16), details],
-                  ),
+                          children: [card, const SizedBox(height: 16), details],
+                        ),
                 ),
               ),
             );
@@ -73,6 +73,7 @@ class ProfileScreen extends StatelessWidget {
       ),
     );
   }
+
   Widget _chips(List<String> items) => Wrap(
     spacing: 8,
     runSpacing: 8,

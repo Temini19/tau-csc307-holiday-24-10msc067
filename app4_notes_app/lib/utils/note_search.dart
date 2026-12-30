@@ -5,9 +5,9 @@ List<Note> searchNotes(List<Note> notes, String query) {
   return notes
       .where(
         (note) =>
-    note.title.toLowerCase().contains(text) ||
-        note.body.toLowerCase().contains(text),
-  )
+            note.title.toLowerCase().contains(text) ||
+            note.body.toLowerCase().contains(text),
+      )
       .toList()
     ..sort((a, b) {
       if (a.isPinned != b.isPinned) return a.isPinned ? -1 : 1;
